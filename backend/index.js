@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const db = require('./database/bd'); // import database
 const path = require('path');
 const uploadRoutes = require('./routes/uploadRoutes');
 const classifyRoutes = require('./routes/classifyRoutes');
@@ -44,6 +45,8 @@ app.use((req, res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
     next();
 });
+
+
 
 app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
