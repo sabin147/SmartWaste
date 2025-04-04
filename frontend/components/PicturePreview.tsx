@@ -5,12 +5,14 @@ interface PicturePreviewProps {
   uri: string | null;
   setUri: (uri: string | null) => void;
   sendPicture: (uri: string) => void;
+  sendPictureGPT: (uri: string) => void;
 }
 
 export default function PicturePreview({
   uri,
   setUri,
   sendPicture,
+  sendPictureGPT,
 }: PicturePreviewProps) {
   if (!uri) return null;
 
@@ -27,6 +29,11 @@ export default function PicturePreview({
         <Button
           onPress={() => (uri ? sendPicture(uri) : "")}
           title="Send picture"
+        />
+        <View style={{ height: 20 }} />
+        <Button
+          onPress={() => (uri ? sendPictureGPT(uri) : "")}
+          title="Send picture to GPT"
         />
       </View>
     </View>

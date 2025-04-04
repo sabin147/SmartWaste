@@ -7,7 +7,7 @@ import styles from "../styles/styles";
 
 export default function App() {
   const [permission, requestPermission] = useCameraPermissions();
-  const { ref, uri, setUri, facing, takePicture, toggleFacing, pickImage, sendPicture } = useCameraLogic();
+  const { ref, uri, setUri, facing, takePicture, toggleFacing, pickImage, sendPicture, sendPictureGPT } = useCameraLogic();
 
   if (!permission) {
     return null;
@@ -27,7 +27,7 @@ export default function App() {
   return (
     <View style={styles.container}>
       {uri ? (
-        <PicturePreview uri={uri} setUri={setUri} sendPicture={sendPicture} />
+        <PicturePreview uri={uri} setUri={setUri} sendPicture={sendPicture} sendPictureGPT={sendPictureGPT} />
       ) : (
         <CameraComponent
           ref={ref} // Pass ref to CameraComponent
