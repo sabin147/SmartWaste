@@ -57,8 +57,11 @@ const useGptApi = () => {
         // For ChatGPT API, the answer is in data.choices[0].message.content
         setAnswer(data.choices[0].message.content);
         console.log("Answer: ", data.choices[0].message.content);
-        Alert.alert("Success", "Image sent successfully! " + data.choices[0].message.content);
-        
+        Alert.alert(
+          "Success",
+          "Image sent successfully! " + data.choices[0].message.content
+        );
+
         // You can update your UI or perform further actions here
       })
       .catch((error) => {

@@ -13,7 +13,10 @@ export default function useCameraLogic() {
 
   const takePicture = async () => {
     if (ref.current) {
-      const photo = await ref.current.takePictureAsync({ base64: true });
+      const photo = await ref.current.takePictureAsync({
+        base64: true,
+        quality: 0.25,
+      });
       setUri(photo?.base64 ?? null);
     }
   };
