@@ -8,7 +8,7 @@ const useGptApi = () => {
   const sendPictureGPT = (base64: string) => {
     // const instructions =
     //   "You will be given a picture and you will describe it in detail.";
-    const myPrompt = "Please describe the image in detail.";
+    const myPrompt = "Please describe the object in this image and how to recycle it.";
 
     const url = "https://api.openai.com/v1/chat/completions";
     const apiKey = process.env.EXPO_PUBLIC_GPT_API_KEY;
@@ -45,7 +45,7 @@ const useGptApi = () => {
             ],
           },
         ],
-        max_tokens: 64,
+        max_tokens: 128,
         temperature: 0.7,
       }),
     };
