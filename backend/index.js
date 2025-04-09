@@ -1,11 +1,12 @@
 const express = require('express');
 const cors = require('cors');
-const db = require('./database/bd'); // import database
 const path = require('path');
 const uploadRoutes = require('./routes/uploadRoutes');
 const classifyRoutes = require('./routes/classifyRoutes');
+const gptRoutes = require('./routes/gptRoutes');
 const multer = require('multer');
-
+const os = require("os");
+require("dotenv").config();
 const app = express();
 const port = 5001;
 
@@ -31,7 +32,7 @@ app.get('/', (req, res) => {
 // Routes
 app.use('/api/upload', uploadRoutes);
 app.use('/api/classify', classifyRoutes);
-
+app.use('/api/gpt', gptRoutes);
 // Error handling
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
@@ -48,6 +49,19 @@ app.use((req, res, next) => {
 
 
 
-app.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}`);
-});
+// Get local IP address
+const getLocalIp = () => {
+    const interfaces = os.networkInterfaces();
+    for (const iface of Object.values(interfaces)) {
+      for (const config of iface) {
+        if (config.family === "IPv4" && !config.internal) {
+          return config.address;
+        }
+      }
+    }
+    return "127.0.0.1";
+  };
+  
+  app.listen(port, () => {
+    console.log(`Server running on http://${getLocalIp()}:${port}`);
+  });

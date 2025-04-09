@@ -19,7 +19,7 @@ export default function PicturePreview({
   return (
     <View>
       <Image
-        source={{ uri: "data:image/jpg;base64," + uri }}
+        source={{ uri: uri }}
         contentFit="contain"
         style={{ width: 300, aspectRatio: 1 }}
       />
