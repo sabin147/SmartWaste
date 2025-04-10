@@ -7,14 +7,14 @@ const useGptApi = () => {
   const [answer, setAnswer] = useState("");
 
   const sendPictureGPT = async (uri: string) => {
-    const url = "http://192.168.1.113:5001";
+    const url = "http://192.168.75.140:5001";
     const apiUrl = url + "/api/gpt";
     const formData = new FormData();
     formData.append("image", {
       uri: uri,
       name: "photo.jpg",
       type: "image/jpeg",
-    });
+    } as any);
     var dataPackage = {
       method: "POST",
       headers: {

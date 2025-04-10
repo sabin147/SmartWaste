@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { CameraType, CameraView } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
-import useGptApi from "../hooks/useSendGptApi.tsx";
+import useGptApi from "../hooks/useSendGptApi";
 
 export default function useCameraLogic() {
   const ref = useRef<CameraView>(null); // Define ref here
