@@ -1,14 +1,12 @@
 import { useState, useRef } from "react";
 import { CameraType, CameraView } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
-import useSendPicture from "../hooks/useSendPicture";
 import useGptApi from "../hooks/useSendGptApi.tsx";
 
 export default function useCameraLogic() {
   const ref = useRef<CameraView>(null); // Define ref here
   const [uri, setUri] = useState<string | null>(null);
   const [facing, setFacing] = useState<CameraType>("back");
-  const { sendPicture, loading } = useSendPicture();
   const { sendPictureGPT, gotAnswer, answer } = useGptApi();
 
   const takePicture = async () => {
@@ -43,10 +41,8 @@ export default function useCameraLogic() {
     takePicture,
     toggleFacing,
     pickImage,
-    sendPicture,
     sendPictureGPT,
     gotAnswer,
     answer,
-    loading,
   };
 }

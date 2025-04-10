@@ -15,7 +15,6 @@ export default function App() {
     takePicture,
     toggleFacing,
     pickImage,
-    sendPicture,
     sendPictureGPT,
   } = useCameraLogic();
 
@@ -40,7 +39,6 @@ export default function App() {
         <PicturePreview
           uri={uri}
           setUri={setUri}
-          sendPicture={sendPicture}
           sendPictureGPT={sendPictureGPT}
         />
       ) : (

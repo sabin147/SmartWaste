@@ -4,14 +4,12 @@ import { Image } from "expo-image";
 interface PicturePreviewProps {
   uri: string | null;
   setUri: (uri: string | null) => void;
-  sendPicture: (uri: string) => void;
   sendPictureGPT: (uri: string) => void;
 }
 
 export default function PicturePreview({
   uri,
   setUri,
-  sendPicture,
   sendPictureGPT,
 }: PicturePreviewProps) {
   if (!uri) return null;

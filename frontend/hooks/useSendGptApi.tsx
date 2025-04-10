@@ -18,10 +18,10 @@ const useGptApi = () => {
     var dataPackage = {
       method: "POST",
       headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'multipart/form-data',
+        Accept: "application/json",
+        "Content-Type": "multipart/form-data",
       },
-      body: formData
+      body: formData,
     };
 
     fetch(apiUrl, dataPackage)
