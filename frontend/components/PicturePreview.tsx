@@ -26,14 +26,11 @@ export default function PicturePreview({
       <View style={{ paddingBottom: 20, marginTop: 20 }}>
         <Button onPress={() => setUri(null)} title="Take another picture" />
         <View style={{ height: 20 }} />
-        <Button
-          onPress={() => (uri ? sendPicture(uri) : "")}
-          title="Send picture"
-        />
+
         <View style={{ height: 20 }} />
         <Button
           onPress={() => (uri ? sendPictureGPT(uri) : "")}
-          title="Send picture to GPT"
+          title="Send picture"
         />
       </View>
     </View>
