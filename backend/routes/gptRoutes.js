@@ -6,12 +6,12 @@ const path = require("path");
 const db = require("../db");
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() }); // Use memory storage for quick conversion
+const upload = multer({ storage: multer.memoryStorage() });
 
 router.post("/", upload.single("image"), async (req, res) => {
   const sendPictureGPT = async (base64) => {
     const myPrompt =
-      "Please classify the object in this image with ['plastic', 'paper', 'metal', 'glass', 'organic'].";
+      "Please classify the object in this image with ['plastic', 'paper', 'metal', 'glass', 'organic', 'unknown']. Please state the category and the confidence level first, and then the answer. For example: 'plastic, 0.85, [details and how to recycle it]'.";
     const apiKey = process.env.GPT_API_KEY;
 
     if (!apiKey) {
@@ -51,7 +51,6 @@ router.post("/", upload.single("image"), async (req, res) => {
           },
         }
       );
-      console.log("GPT API response:", response.data);
       const classification = response.data.choices[0].message.content;
       const imagePath = path.join(
         __dirname,
@@ -60,15 +59,15 @@ router.post("/", upload.single("image"), async (req, res) => {
       );
       fs.writeFileSync(imagePath, req.file.buffer);
       console.log("Image saved to:", imagePath);
+      const category = classification.split(", ")[0];
 
+      const confidence = parseFloat(
+        classification.split(", ")[1].split(" ")[1]
+      );
+      const classificationR = classification.split(", ").slice(2).join(", ");
       db.run(
         "INSERT INTO waste_items (image_path, classification_result, confidence, category) VALUES (?, ?, ?, ?)",
-        [
-          imagePath,
-          classification,
-          0,
-          "unknown", // Placeholder for confidence and category
-        ],
+        [imagePath, classificationR, confidence, category],
         function (err) {
           if (err) {
             console.error("Database error:", err);
@@ -76,9 +75,11 @@ router.post("/", upload.single("image"), async (req, res) => {
           console.log(`Classification saved with ID: ${this.lastID}`);
         }
       );
-      return res
-        .status(200)
-        .json({ answer: response.data.choices[0].message.content });
+      return res.status(200).json({
+        answer: response.data.choices[0].message.content,
+        category: category,
+        confidence: confidence,
+      });
     } catch (error) {
       console.error(
         "Error from GPT API:",

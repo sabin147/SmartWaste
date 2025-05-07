@@ -1,18 +1,31 @@
 import { View, Button } from "react-native";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router";
+import useGptApi from "../hooks/useSendGptApi";
 
 interface PicturePreviewProps {
   uri: string | null;
   setUri: (uri: string | null) => void;
-  sendPictureGPT: (uri: string) => void;
 }
 
-export default function PicturePreview({
-  uri,
-  setUri,
-  sendPictureGPT,
-}: PicturePreviewProps) {
+export default function PicturePreview({ uri, setUri }: PicturePreviewProps) {
   if (!uri) return null;
+  const router = useRouter();
+  const { sendPictureGPT } = useGptApi();
+
+  const handleSend = async (uri: string) => {
+    try {
+      const answer = await sendPictureGPT(uri);
+      if (answer) {
+        router.push({
+          pathname: "/result",
+          params: { answer },
+        });
+      }
+    } catch (error) {
+      console.error("Failed to send picture to GPT:", error);
+    }
+  };
 
   return (
     <View>
@@ -27,7 +40,7 @@ export default function PicturePreview({
 
         <View style={{ height: 20 }} />
         <Button
-          onPress={() => (uri ? sendPictureGPT(uri) : "")}
+          onPress={() => (uri ? handleSend(uri) : "")}
           title="Send picture"
         />
       </View>

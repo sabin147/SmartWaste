@@ -15,7 +15,6 @@ export default function App() {
     takePicture,
     toggleFacing,
     pickImage,
-    sendPictureGPT,
   } = useCameraLogic();
 
   if (!permission) {
@@ -36,11 +35,7 @@ export default function App() {
   return (
     <View style={styles.container}>
       {uri ? (
-        <PicturePreview
-          uri={uri}
-          setUri={setUri}
-          sendPictureGPT={sendPictureGPT}
-        />
+        <PicturePreview uri={uri} setUri={setUri} />
       ) : (
         <CameraComponent
           ref={ref} // Pass ref to CameraComponent

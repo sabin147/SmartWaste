@@ -4,10 +4,9 @@ import * as ImagePicker from "expo-image-picker";
 import useGptApi from "../hooks/useSendGptApi";
 
 export default function useCameraLogic() {
-  const ref = useRef<CameraView>(null); // Define ref here
+  const ref = useRef<CameraView>(null);
   const [uri, setUri] = useState<string | null>(null);
   const [facing, setFacing] = useState<CameraType>("back");
-  const { sendPictureGPT, gotAnswer, answer } = useGptApi();
 
   const takePicture = async () => {
     if (ref.current) {
@@ -41,8 +40,5 @@ export default function useCameraLogic() {
     takePicture,
     toggleFacing,
     pickImage,
-    sendPictureGPT,
-    gotAnswer,
-    answer,
   };
 }
