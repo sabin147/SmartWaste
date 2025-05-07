@@ -3,6 +3,7 @@ const axios = require("axios");
 const multer = require("multer");
 const fs = require("fs");
 const path = require("path");
+const db = require("../db");
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() }); // Use memory storage for quick conversion
@@ -50,10 +51,39 @@ router.post("/", upload.single("image"), async (req, res) => {
           },
         }
       );
+      console.log("GPT API response:", response.data);
+      const classification = response.data.choices[0].message.content;
+      const imagePath = path.join(
+        __dirname,
+        "../uploads",
+        `${Date.now()}_${req.file.originalname}`
+      );
+      fs.writeFileSync(imagePath, req.file.buffer);
+      console.log("Image saved to:", imagePath);
 
-      return res.status(200).json({ answer: response.data.choices[0].message.content });
+      db.run(
+        "INSERT INTO waste_items (image_path, classification_result, confidence, category) VALUES (?, ?, ?, ?)",
+        [
+          imagePath,
+          classification,
+          0,
+          "unknown", // Placeholder for confidence and category
+        ],
+        function (err) {
+          if (err) {
+            console.error("Database error:", err);
+          }
+          console.log(`Classification saved with ID: ${this.lastID}`);
+        }
+      );
+      return res
+        .status(200)
+        .json({ answer: response.data.choices[0].message.content });
     } catch (error) {
-      console.error("Error from GPT API:", error.response?.data || error.message);
+      console.error(
+        "Error from GPT API:",
+        error.response?.data || error.message
+      );
       return res.status(500).json({
         error: "Error from GPT API",
         details: error.response?.data || error.message,

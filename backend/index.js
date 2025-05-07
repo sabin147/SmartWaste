@@ -4,6 +4,7 @@ const path = require('path');
 const uploadRoutes = require('./routes/uploadRoutes');
 const classifyRoutes = require('./routes/classifyRoutes');
 const gptRoutes = require('./routes/gptRoutes');
+const historyRoutes = require('./routes/historyRoutes');
 const multer = require('multer');
 const os = require("os");
 require("dotenv").config();
@@ -17,22 +18,12 @@ app.use(express.json());
 // Static files (optional)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Test route
-app.get('/', (req, res) => {
-    res.send(`
-        <h1>SmartWaste API</h1>
-        <p>Endpoints:</p>
-        <ul>
-            <li>POST /api/upload</li>
-            <li>POST /api/classify</li>
-        </ul>
-    `);
-});
-
 // Routes
 app.use('/api/upload', uploadRoutes);
 app.use('/api/classify', classifyRoutes);
 app.use('/api/gpt', gptRoutes);
+app.use('/api/history', historyRoutes);
+
 // Error handling
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
