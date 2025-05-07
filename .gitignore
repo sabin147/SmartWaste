@@ -65,3 +65,4 @@ app-example
 
 .env
 waste.db
+backend/uploads/

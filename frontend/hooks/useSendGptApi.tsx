@@ -21,7 +21,7 @@ const useGptApi = () => {
 
       const data = await response.json();
       console.log("Data: ", data);
-      return data.answer ?? null;
+      return data ?? null;
     } catch (error) {
       console.log("Something bad happened: ", error);
       return null;
