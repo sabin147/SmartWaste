@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useRouter } from "expo-router";
 import {
   StyleSheet,
   View,
@@ -17,6 +18,7 @@ export default function HistoryScreen({ navigation }: { navigation: any }) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const fetchHistory = async () => {
     try {
@@ -45,34 +47,37 @@ export default function HistoryScreen({ navigation }: { navigation: any }) {
   }, []);
 
   const renderItem = ({ item }: { item: any }) => (
-    <TouchableOpacity
-      style={styles.item}
-      onPress={() =>
-        navigation.navigate("Result", {
-          result: {
-            classification: {
-              category: item.category,
-              confidence: item.confidence,
-              description:
-                item.classification_result || "No description available",
+    (
+      <TouchableOpacity
+        style={styles.item}
+        onPress={() =>
+          router.push({
+            pathname: "/result",
+            params: {
+              answer: JSON.stringify({
+                id: item.id,
+                category: item.category,
+                confidence: item.confidence,
+                answer: item.classification_result,
+                image_url: item.image_url,
+              }),
             },
-          },
-          imageUri: item.image_path,
-        })
-      }
-    >
-      <Image source={{ uri: item.image_path }} style={styles.itemImage} />
-      <View style={styles.itemDetails}>
-        <Text style={styles.itemCategory}>{item.category}</Text>
-        <Text style={styles.itemConfidence}>
-          {(item.confidence * 100).toFixed(1)}% confidence
-        </Text>
-        <Text style={styles.itemDate}>
-          {new Date(item.timestamp).toLocaleString()}
-        </Text>
-      </View>
-      <Ionicons name="chevron-forward" size={24} color="#ccc" />
-    </TouchableOpacity>
+          })
+        }
+      >
+        <Image source={{ uri: item.image_url }} style={styles.itemImage} />
+        <View style={styles.itemDetails}>
+          <Text style={styles.itemCategory}>{item.category}</Text>
+          <Text style={styles.itemConfidence}>
+            {(item.confidence * 100).toFixed(1)}% confidence
+          </Text>
+          <Text style={styles.itemDate}>
+            {new Date(item.timestamp).toLocaleString()}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={24} color="#ccc" />
+      </TouchableOpacity>
+    )
   );
 
   if (loading && !refreshing) {

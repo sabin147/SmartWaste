@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, Image } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 
 export default function ResultScreen() {
@@ -19,12 +19,16 @@ export default function ResultScreen() {
       </View>
     );
   }
-
+  console.log("Parsed answer:", parsedAnswer);
   return (
     <View style={{ padding: 20 }}>
       <Text>Category: {parsedAnswer.category}</Text>
       <Text>Confidence: {parsedAnswer.confidence}</Text>
       <Text>Description: {parsedAnswer.answer}</Text>
+      <Image
+        source={{ uri: parsedAnswer.image_url }}
+        style={{ width: 200, height: 200 }}
+      />
     </View>
   );
 }

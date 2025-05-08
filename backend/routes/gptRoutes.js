@@ -61,9 +61,7 @@ router.post("/", upload.single("image"), async (req, res) => {
       console.log("Image saved to:", imagePath);
       const category = classification.split(", ")[0];
 
-      const confidence = parseFloat(
-        classification.split(", ")[1]
-      );
+      const confidence = parseFloat(classification.split(", ")[1]);
       const classificationR = classification.split(", ").slice(2).join(", ");
       db.run(
         "INSERT INTO waste_items (image_path, classification_result, confidence, category) VALUES (?, ?, ?, ?)",
@@ -75,10 +73,13 @@ router.post("/", upload.single("image"), async (req, res) => {
           console.log(`Classification saved with ID: ${this.lastID}`);
         }
       );
+      const filename = path.basename(imagePath);
+
       return res.status(200).json({
         answer: classificationR,
         category: category,
         confidence: confidence,
+        image_url: `${req.protocol}://${req.get("host")}/uploads/${filename}`,
       });
     } catch (error) {
       console.error(
