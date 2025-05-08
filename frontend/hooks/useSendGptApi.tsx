@@ -20,6 +20,10 @@ const useGptApi = () => {
       });
 
       const data = await response.json();
+      if (response.status != 200) {
+        console.error(data);
+        return null;
+      }
       console.log("Data: ", data);
       return data ?? null;
     } catch (error) {

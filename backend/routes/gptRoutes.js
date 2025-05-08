@@ -62,7 +62,7 @@ router.post("/", upload.single("image"), async (req, res) => {
       const category = classification.split(", ")[0];
 
       const confidence = parseFloat(
-        classification.split(", ")[1].split(" ")[1]
+        classification.split(", ")[1]
       );
       const classificationR = classification.split(", ").slice(2).join(", ");
       db.run(
@@ -76,7 +76,7 @@ router.post("/", upload.single("image"), async (req, res) => {
         }
       );
       return res.status(200).json({
-        answer: response.data.choices[0].message.content,
+        answer: classificationR,
         category: category,
         confidence: confidence,
       });

@@ -19,7 +19,7 @@ export default function PicturePreview({ uri, setUri }: PicturePreviewProps) {
       if (answer) {
         router.push({
           pathname: "/result",
-          params: { answer },
+          params: { answer: JSON.stringify(answer) },
         });
       }
     } catch (error) {
