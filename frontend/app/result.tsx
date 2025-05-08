@@ -21,14 +21,28 @@ export default function ResultScreen() {
   }
   console.log("Parsed answer:", parsedAnswer);
   return (
-    <View style={{ padding: 20 }}>
-      <Text>Category: {parsedAnswer.category}</Text>
-      <Text>Confidence: {parsedAnswer.confidence}</Text>
-      <Text>Description: {parsedAnswer.answer}</Text>
+    <View
+      style={{
+        flex: 1,
+        alignItems: "center",
+        height: "100%",
+      }}
+    >
       <Image
         source={{ uri: parsedAnswer.image_url }}
-        style={{ width: 200, height: 200 }}
+        style={{
+          width: "80%",
+          height: 200,
+          borderRadius: 10,
+          marginTop: 20,
+        }}
+        resizeMode="center"
       />
+      <View style={{ padding: 20 }}>
+        <Text>Category: {parsedAnswer.category}</Text>
+        <Text>Confidence: {parsedAnswer.confidence}</Text>
+        <Text>Description: {parsedAnswer.answer}</Text>
+      </View>
     </View>
   );
 }
