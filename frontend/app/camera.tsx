@@ -4,18 +4,19 @@ import CameraComponent from "../components/CameraComponent";
 import PicturePreview from "../components/PicturePreview";
 import useCameraLogic from "../hooks/useCamera";
 import styles from "../styles/styles";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback } from "react";
 
 export default function App() {
   const [permission, requestPermission] = useCameraPermissions();
-  const {
-    ref,
-    uri,
-    setUri,
-    facing,
-    takePicture,
-    toggleFacing,
-    pickImage,
-  } = useCameraLogic();
+  const { ref, uri, setUri, facing, takePicture, toggleFacing, pickImage } =
+    useCameraLogic();
+  
+    useFocusEffect(
+    useCallback(() => {
+      setUri(null);
+    }, [])
+  );
 
   if (!permission) {
     return null;
@@ -38,7 +39,7 @@ export default function App() {
         <PicturePreview uri={uri} setUri={setUri} />
       ) : (
         <CameraComponent
-          ref={ref} // Pass ref to CameraComponent
+          ref={ref}
           facing={facing}
           takePicture={takePicture}
           toggleFacing={toggleFacing}
